@@ -80,8 +80,9 @@ polygon = PackedVector2Array(0, 1104, 1120, 1104, 1120, 960, 0, 960)
 layout_mode = 3
 anchors_preset = 0
 offset_left = -7.9335938
+offset_top = 82.0
 offset_right = 1114.0664
-offset_bottom = 1102.0
+offset_bottom = 1184.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Button" type="Button" parent="MenuLayer/MenuLayer" unique_id=104530081]
@@ -117,6 +118,44 @@ text = "Quit
 "
 text_direction = 1
 
+[node name="LineEdit" type="LineEdit" parent="MenuLayer/MenuLayer" unique_id=1984916042]
+layout_mode = 0
+offset_left = 567.9336
+offset_top = 382.0
+offset_right = 775.9336
+offset_bottom = 413.0
+theme_override_fonts/font = ExtResource("7_l2o7r")
+theme_override_font_sizes/font_size = 22
+placeholder_text = "Username"
+alignment = 1
+max_length = 15
+caret_blink = true
+caret_blink_interval = 0.5
+
+[node name="Label" type="Label" parent="MenuLayer/MenuLayer" unique_id=1351787172]
+layout_mode = 0
+offset_left = 367.9336
+offset_top = 382.0
+offset_right = 559.9336
+offset_bottom = 419.0
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("7_l2o7r")
+theme_override_font_sizes/font_size = 27
+text = "Enter your Username:"
+
+[node name="Label2" type="Label" parent="MenuLayer/MenuLayer" unique_id=158546971]
+visible = false
+layout_mode = 0
+offset_left = 471.9336
+offset_top = 422.0
+offset_right = 663.9336
+offset_bottom = 459.0
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("7_l2o7r")
+theme_override_font_sizes/font_size = 27
+text = "Are you sure?"
+horizontal_alignment = 1
+
 [node name="Label" type="Label" parent="." unique_id=1168684308]
 offset_left = 360.0
 offset_top = 176.0
@@ -137,3 +176,4 @@ vertical_alignment = 1
 
 [connection signal="pressed" from="MenuLayer/MenuLayer/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="MenuLayer/MenuLayer/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="text_submitted" from="MenuLayer/MenuLayer/LineEdit" to="." method="_on_line_edit_text_submitted"]
