@@ -30,3 +30,4 @@ func _physics_process(delta: float) -> void:
 		
 func flap():
 	velocity.y = flap_speed
+	$flap.play()

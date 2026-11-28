@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dmqtiqp7neet8" path="res://Assets/american-airlines-boeing-767-copyright-750x466-removebg-preview.png" id="1_jjgbg"]
 [ext_resource type="Script" uid="uid://dr6ve35ky4kh" path="res://Scripts/plane.gd" id="1_ly0hq"]
+[ext_resource type="AudioStream" uid="uid://c8eptkc2lekv2" path="res://Assets/sounds/sfx_wing.wav" id="3_m0sdt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r3axf"]
 size = Vector2(176, 22)
@@ -18,3 +19,6 @@ texture = ExtResource("1_jjgbg")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=736332671]
 position = Vector2(4, 13)
 shape = SubResource("RectangleShape2D_r3axf")
+
+[node name="flap" type="AudioStreamPlayer2D" parent="." unique_id=800268701]
+stream = ExtResource("3_m0sdt")

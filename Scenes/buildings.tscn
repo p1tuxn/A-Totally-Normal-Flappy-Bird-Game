@@ -3,12 +3,13 @@
 [ext_resource type="Script" uid="uid://k1fdxavnb3uy" path="res://Scripts/buildings.gd" id="1_o5j4o"]
 [ext_resource type="Texture2D" uid="uid://bqur6rxd5ovdh" path="res://Assets/building lower.png" id="2_h8hr8"]
 [ext_resource type="Texture2D" uid="uid://6lx7oqjnhsrx" path="res://Assets/building upper.png" id="3_am7g1"]
+[ext_resource type="AudioStream" uid="uid://b5dmcx0y8g253" path="res://Assets/sounds/sfx_point.wav" id="4_h8hr8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b0fa7"]
 size = Vector2(145.25, 1244)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r3axf"]
-size = Vector2(177, 272)
+size = Vector2(177, 286)
 
 [node name="Buildings" type="Area2D" unique_id=725040270]
 script = ExtResource("1_o5j4o")
@@ -37,8 +38,11 @@ shape = SubResource("RectangleShape2D_b0fa7")
 [node name="ScoreArea" type="Area2D" parent="." unique_id=79272086]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreArea" unique_id=853904939]
-position = Vector2(9.5, -32)
+position = Vector2(9.5, -39)
 shape = SubResource("RectangleShape2D_r3axf")
+
+[node name="point" type="AudioStreamPlayer2D" parent="." unique_id=1093846255]
+stream = ExtResource("4_h8hr8")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_entered" from="ScoreArea" to="." method="_on_score_area_body_entered"]
