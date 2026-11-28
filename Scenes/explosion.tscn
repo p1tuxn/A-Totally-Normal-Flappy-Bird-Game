@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://kbwc4s3qfuft"]
 
 [ext_resource type="Texture2D" uid="uid://l6c4wclmtuyr" path="res://Assets/spritesheet.png" id="1_aayv4"]
+[ext_resource type="AudioStream" uid="uid://dpk02rx2avrpr" path="res://Assets/sounds/sound_bigexplosion2.wav" id="2_a801j"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a801j"]
 atlas = ExtResource("1_aayv4")
@@ -70,3 +71,7 @@ autoplay = "default"
 frame = 6
 frame_progress = 1.0
 speed_scale = 0.5
+
+[node name="explosion" type="AudioStreamPlayer2D" parent="." unique_id=482116765]
+stream = ExtResource("2_a801j")
+autoplay = true

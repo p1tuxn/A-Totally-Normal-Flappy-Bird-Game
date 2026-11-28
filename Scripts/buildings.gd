@@ -8,3 +8,4 @@ func _on_body_entered(_body: Node2D) -> void:
 
 func _on_score_area_body_entered(_body: Node2D) -> void:
 	scored.emit()
+	$point.play()
