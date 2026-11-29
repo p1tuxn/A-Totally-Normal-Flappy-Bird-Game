@@ -8,9 +8,31 @@
 [ext_resource type="Texture2D" uid="uid://cwcqj41w8ckgb" path="res://Assets/5.png" id="5_eybw1"]
 [ext_resource type="Texture2D" uid="uid://dc3sxiagaoju" path="res://Assets/6.png" id="6_hu3kb"]
 [ext_resource type="FontFile" uid="uid://dplp6iacay57l" path="res://Assets/Fonts/Handjet-VariableFont_ELGR,ELSH,wght.ttf" id="7_l2o7r"]
+[ext_resource type="Texture2D" uid="uid://b03xh03gpk27i" path="res://Assets/UI/GameLogo.png" id="8_t8w0y"]
+[ext_resource type="Texture2D" uid="uid://c5d0ctxlidvjd" path="res://Assets/UI/Start.png" id="10_eybw1"]
+[ext_resource type="FontFile" uid="uid://ywk11dytytho" path="res://Assets/Fonts/Play-Bold.ttf" id="10_vv4ip"]
+[ext_resource type="Texture2D" uid="uid://bcw0jhm7htaf" path="res://Assets/UI/Box.png" id="13_c7wuu"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t8w0y"]
+texture = ExtResource("10_eybw1")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+modulate_color = Color(1, 1, 1, 0.8235294)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_awugs"]
+texture = ExtResource("13_c7wuu")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+modulate_color = Color(1, 1, 1, 0.8235294)
 
 [node name="Main Menu" type="Node2D" unique_id=594693367]
 script = ExtResource("1_juwjy")
+metadata/_edit_horizontal_guides_ = [560.0]
+metadata/_edit_vertical_guides_ = [560.0]
 
 [node name="Background" type="Node2D" parent="." unique_id=636164357]
 position = Vector2(0, 480)
@@ -70,93 +92,84 @@ scale = Vector2(3, 3)
 texture = ExtResource("6_hu3kb")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1110528704]
-position = Vector2(-7.9335938, 0)
+position = Vector2(0.06640625, 6)
 color = Color(0.007843138, 0.08235294, 0.10980392, 1)
 polygon = PackedVector2Array(0, 1104, 1120, 1104, 1120, 960, 0, 960)
 
 [node name="MenuLayer" type="CanvasLayer" parent="." unique_id=568777456]
 
+[node name="Sprite2D" type="Sprite2D" parent="MenuLayer" unique_id=354564920]
+position = Vector2(560, 300)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("8_t8w0y")
+
 [node name="MenuLayer" type="Control" parent="MenuLayer" unique_id=56091497]
 layout_mode = 3
 anchors_preset = 0
-offset_left = -7.9335938
-offset_top = 82.0
-offset_right = 1114.0664
-offset_bottom = 1184.0
+offset_top = 1.0
+offset_right = 1120.0
+offset_bottom = 1121.0
 metadata/_edit_use_anchors_ = true
 
-[node name="Button" type="Button" parent="MenuLayer/MenuLayer" unique_id=104530081]
+[node name="StartButton" type="Button" parent="MenuLayer/MenuLayer" unique_id=104530081]
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -79.5
-offset_top = 464.0
-offset_right = 79.5
-offset_bottom = 584.0
+offset_left = -15.0
+offset_top = 700.0
+offset_right = 15.0
+offset_bottom = 728.0
 grow_horizontal = 2
-theme_override_fonts/font = ExtResource("7_l2o7r")
-theme_override_font_sizes/font_size = 75
+scale = Vector2(4, 4)
+pivot_offset = Vector2(15, 14.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_t8w0y")
+theme_override_styles/hover = SubResource("StyleBoxTexture_t8w0y")
 action_mode = 0
-text = "Play"
-text_direction = 1
-
-[node name="Button2" type="Button" parent="MenuLayer/MenuLayer" unique_id=1736201567]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -79.5
-offset_top = 600.0
-offset_right = 79.5
-offset_bottom = 720.0
-grow_horizontal = 2
-theme_override_fonts/font = ExtResource("7_l2o7r")
-theme_override_font_sizes/font_size = 75
-action_mode = 0
-text = "Quit
-"
 text_direction = 1
 
 [node name="LeaderboardButton" type="Button" parent="MenuLayer/MenuLayer" unique_id=1442500093]
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -150.0
-offset_top = 740.0
-offset_right = 150.0
-offset_bottom = 830.0
+offset_left = -28.0
+offset_top = 850.0
+offset_right = 28.0
+offset_bottom = 866.0
 grow_horizontal = 2
-theme_override_fonts/font = ExtResource("7_l2o7r")
-theme_override_font_sizes/font_size = 58
+scale = Vector2(4, 4)
+pivot_offset = Vector2(28, 8)
+theme_override_colors/font_color = Color(0.38039216, 0.078431375, 0.13725491, 1)
+theme_override_colors/font_hover_color = Color(0.38039216, 0.078431375, 0.13725491, 1)
+theme_override_fonts/font = ExtResource("10_vv4ip")
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = SubResource("StyleBoxTexture_awugs")
+theme_override_styles/hover = SubResource("StyleBoxTexture_awugs")
 text = "Leaderboard"
 text_direction = 1
 
 [node name="LineEdit" type="LineEdit" parent="MenuLayer/MenuLayer" unique_id=1984916042]
-layout_mode = 0
-offset_left = 567.9336
-offset_top = 382.0
-offset_right = 775.9336
-offset_bottom = 413.0
-theme_override_fonts/font = ExtResource("7_l2o7r")
-theme_override_font_sizes/font_size = 22
-placeholder_text = "Username"
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -60.0
+offset_right = 160.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(104, 19)
+theme_override_fonts/font = ExtResource("10_vv4ip")
+theme_override_font_sizes/font_size = 26
+placeholder_text = "Enter username..."
 alignment = 1
 max_length = 15
 caret_blink = true
 caret_blink_interval = 0.5
-
-[node name="Label" type="Label" parent="MenuLayer/MenuLayer" unique_id=1351787172]
-layout_mode = 0
-offset_left = 367.9336
-offset_top = 382.0
-offset_right = 559.9336
-offset_bottom = 419.0
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("7_l2o7r")
-theme_override_font_sizes/font_size = 27
-text = "Enter your Username:"
 
 [node name="Label2" type="Label" parent="MenuLayer/MenuLayer" unique_id=158546971]
 visible = false
@@ -171,25 +184,6 @@ theme_override_font_sizes/font_size = 27
 text = "Are you sure?"
 horizontal_alignment = 1
 
-[node name="Label" type="Label" parent="." unique_id=1168684308]
-offset_left = 360.0
-offset_top = 176.0
-offset_right = 766.0
-offset_bottom = 403.0
-size_flags_horizontal = 8
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/line_spacing = -14
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/outline_size = 9
-theme_override_fonts/font = ExtResource("7_l2o7r")
-theme_override_font_sizes/font_size = 75
-text = "I died and got 
-reincarnated as 
-Bin-Laden Chan"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[connection signal="pressed" from="MenuLayer/MenuLayer/Button" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="MenuLayer/MenuLayer/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="MenuLayer/MenuLayer/StartButton" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="MenuLayer/MenuLayer/LeaderboardButton" to="." method="_on_leaderboard_pressed"]
 [connection signal="text_submitted" from="MenuLayer/MenuLayer/LineEdit" to="." method="_on_line_edit_text_submitted"]

@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c7nes0v77paw8"]
 
-[ext_resource type="FontFile" path="res://Assets/Fonts/Handjet-VariableFont_ELGR,ELSH,wght.ttf" id="1_font"]
+[ext_resource type="FontFile" uid="uid://ywk11dytytho" path="res://Assets/Fonts/Play-Bold.ttf" id="1_y6pt3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_row"]
 bg_color = Color(0.94, 0.83, 0.69, 1)
@@ -15,43 +15,43 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.31, 0.19, 0.09, 1)
 
-[node name="LeaderboardRow" type="PanelContainer"]
+[node name="LeaderboardRow" type="PanelContainer" unique_id=1527283372]
 custom_minimum_size = Vector2(0, 74)
 theme_override_styles/panel = SubResource("StyleBoxFlat_row")
 
-[node name="Content" type="HBoxContainer" parent="."]
+[node name="Content" type="HBoxContainer" parent="." unique_id=1432539248]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Rank" type="Label" parent="Content"]
+[node name="Rank" type="Label" parent="Content" unique_id=1197325911]
 custom_minimum_size = Vector2(74, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.37, 0.23, 0.12, 1)
-theme_override_fonts/font = ExtResource("1_font")
+theme_override_fonts/font = ExtResource("1_y6pt3")
 theme_override_font_sizes/font_size = 38
 text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Name" type="Label" parent="Content"]
+[node name="Name" type="Label" parent="Content" unique_id=1005460614]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.31, 0.20, 0.12, 1)
-theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.31, 0.2, 0.12, 1)
+theme_override_fonts/font = ExtResource("1_y6pt3")
 theme_override_font_sizes/font_size = 38
 text = "Player"
 vertical_alignment = 1
 clip_text = true
 
-[node name="ScorePanel" type="PanelContainer" parent="Content"]
+[node name="ScorePanel" type="PanelContainer" parent="Content" unique_id=1761532851]
 custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_score")
 
-[node name="Score" type="Label" parent="Content/ScorePanel"]
+[node name="Score" type="Label" parent="Content/ScorePanel" unique_id=497261789]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.94, 0.83, 1)
-theme_override_fonts/font = ExtResource("1_font")
+theme_override_colors/font_color = Color(0.30980393, 0.2, 0.12156863, 1)
+theme_override_fonts/font = ExtResource("1_y6pt3")
 theme_override_font_sizes/font_size = 38
 text = "0"
 horizontal_alignment = 1

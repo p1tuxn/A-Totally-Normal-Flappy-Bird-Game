@@ -3,6 +3,8 @@ extends Node2D
 @export var building_scene: PackedScene
 @export var BOOM: PackedScene
 
+@onready var score_label: Label = $Control/ScoreLabel
+
 var game_running: bool = false
 var game_over: bool = false
 var scroll: float = 0.0
@@ -33,7 +35,7 @@ func new_game():
 	score = 0
 	scroll_speed = 240.0
 	$BuildingTimer.wait_time = 3.0
-	$ScoreLabel.text = str(score)
+	score_label.text = str(score)
 	for building in pipes:
 		building.queue_free()
 	pipes.clear()
@@ -113,10 +115,9 @@ func generate_pipe():
 
 func scored():
 	score += 1
-	$ScoreLabel.text = str(score)
+	score_label.text = str(score)
 	if score > high_score:
 		high_score = score
-	$HighScore.text = "Session best: " + str(high_score)
 	
 	$BuildingTimer.wait_time = max(0.5, 3.0 / (1.0 + score * 0.06))
 	scroll_speed = min(800.0, 240.0 * (1.0 + score * 0.04))
@@ -140,13 +141,13 @@ func save_leaderboard_score() -> void:
 func plane_hit():
 	check_high_score()
 	save_leaderboard_score()
-	if new_high_score:
-		$ScoreLabel.text = "Wallah you are a fine pilot\nNew High Score!\nScore: " + str(score) + "\n\nPress Enter to continue"
-	else:
-		$ScoreLabel.text = "Wallah you are a fine pilot\nScore: " + str(score) + "\nBest: " + str(high_score) + "\n\nPress Enter to continue"
+	#if new_high_score:
+		#score_label.text = "Wallah you are a fine pilot\nNew High Score!\nScore: " + str(score) + "\n\nPress Enter to continue"
+	#else:
+		#score_label.text = "Wallah you are a fine pilot\nScore: " + str(score) + "\nBest: " + str(high_score) + "\n\nPress Enter to continue"
 
-	var tween = create_tween()
-	tween.tween_property($ScoreLabel, "theme_override_font_sizes/font_size", 60, 1)
+	#var tween = create_tween()
+	#tween.tween_property(score_label, "theme_override_font_sizes/font_size", 60, 1)
 
 	$Plane.falling = false
 	stop_game()
@@ -161,13 +162,13 @@ func check_top():
 func _on_ground_hit() -> void:
 	check_high_score()
 	save_leaderboard_score()
-	if new_high_score:
-		$ScoreLabel.text = "Wallah you are a shit pilot\nNew High Score!\nScore: " + str(score) + "\n\nPress Enter to continue"
-	else:
-		$ScoreLabel.text = "Wallah you are a shit pilot \nScore: " + str(score) + "\nBest: " + str(high_score) + "\n\nPress Enter to continue"
-
-	var tween = create_tween()
-	tween.tween_property($ScoreLabel, "theme_override_font_sizes/font_size", 60, 1)
+	#if new_high_score:
+		#score_label.text = "Wallah you are a shit pilot\nNew High Score!\nScore: " + str(score) + "\n\nPress Enter to continue"
+	#else:
+		#score_label.text = "Wallah you are a shit pilot \nScore: " + str(score) + "\nBest: " + str(high_score) + "\n\nPress Enter to continue"
+#
+	#var tween = create_tween()
+	#tween.tween_property(score_label, "theme_override_font_sizes/font_size", 60, 1)
 
 	$Plane.falling = true
 	stop_game()
