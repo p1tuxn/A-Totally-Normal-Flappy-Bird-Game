@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cwcqj41w8ckgb" path="res://Assets/5.png" id="5_eybw1"]
 [ext_resource type="Texture2D" uid="uid://dc3sxiagaoju" path="res://Assets/6.png" id="6_hu3kb"]
 [ext_resource type="FontFile" uid="uid://dplp6iacay57l" path="res://Assets/Fonts/Handjet-VariableFont_ELGR,ELSH,wght.ttf" id="7_l2o7r"]
+[ext_resource type="FontFile" uid="uid://caj7pewai8h4j" path="res://Assets/Fonts/Bungee-Regular.ttf" id="8_t8w0y"]
 
 [node name="Main Menu" type="Node2D" unique_id=594693367]
 script = ExtResource("1_juwjy")
@@ -85,14 +86,34 @@ offset_right = 1114.0664
 offset_bottom = 1184.0
 metadata/_edit_use_anchors_ = true
 
+[node name="Label3" type="Label" parent="MenuLayer/MenuLayer" unique_id=27969892]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -298.5
+offset_top = 45.0
+offset_right = 298.5
+offset_bottom = 291.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.9607843, 1, 0.4, 1)
+theme_override_constants/outline_size = 18
+theme_override_fonts/font = ExtResource("8_t8w0y")
+theme_override_font_sizes/font_size = 60
+text = "I DIED AND GOT 
+REINCARNATED AS
+BIN-LADEN KUN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Button" type="Button" parent="MenuLayer/MenuLayer" unique_id=104530081]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -79.5
+offset_left = -108.5
 offset_top = 464.0
-offset_right = 79.5
+offset_right = 108.5
 offset_bottom = 584.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("7_l2o7r")
@@ -155,24 +176,6 @@ theme_override_fonts/font = ExtResource("7_l2o7r")
 theme_override_font_sizes/font_size = 27
 text = "Are you sure?"
 horizontal_alignment = 1
-
-[node name="Label" type="Label" parent="." unique_id=1168684308]
-offset_left = 360.0
-offset_top = 176.0
-offset_right = 766.0
-offset_bottom = 403.0
-size_flags_horizontal = 8
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/line_spacing = -14
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/outline_size = 9
-theme_override_fonts/font = ExtResource("7_l2o7r")
-theme_override_font_sizes/font_size = 75
-text = "I died and got 
-reincarnated as 
-Bin-Laden Chan"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [connection signal="pressed" from="MenuLayer/MenuLayer/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="MenuLayer/MenuLayer/Button2" to="." method="_on_button_2_pressed"]
