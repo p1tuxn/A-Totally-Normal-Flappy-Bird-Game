@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://c3qk7g6n7k24c"]
+
+[ext_resource type="Script" uid="uid://cvemd5lfyn1g1" path="res://Scripts/leaderboard.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://dplp6iacay57l" path="res://Assets/Fonts/Handjet-VariableFont_ELGR,ELSH,wght.ttf" id="2_font"]
+[ext_resource type="PackedScene" path="res://Scenes/leaderboard_row.tscn" id="3_row"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_outer"]
+bg_color = Color(0.96, 0.87, 0.73, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.27, 0.16, 0.08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
+bg_color = Color(1, 0.37, 0.37, 1)
+border_width_left = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.27, 0.16, 0.08, 1)
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[node name="Leaderboard" type="Control" unique_id=1165541706]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+row_scene = ExtResource("3_row")
+
+[node name="Background" type="ColorRect" parent="." unique_id=772567339]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.98, 0.9, 0.79, 1)
+
+[node name="Frame" type="Panel" parent="." unique_id=266492059]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.04
+anchor_top = 0.015
+anchor_right = 0.96
+anchor_bottom = 0.985
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_outer")
+
+[node name="Layout" type="VBoxContainer" parent="Frame" unique_id=1321662862]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="PanelContainer" parent="Frame/Layout" unique_id=361836062]
+custom_minimum_size = Vector2(0, 205)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_header")
+
+[node name="HeaderContent" type="VBoxContainer" parent="Frame/Layout/Header" unique_id=1216192049]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TopBar" type="HBoxContainer" parent="Frame/Layout/Header/HeaderContent" unique_id=136427866]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BackButton" type="Button" parent="Frame/Layout/Header/HeaderContent/TopBar" unique_id=1923223351]
+custom_minimum_size = Vector2(150, 54)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 30
+text = "← BACK"
+
+[node name="Spacer" type="Control" parent="Frame/Layout/Header/HeaderContent/TopBar" unique_id=1014456766]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="Frame/Layout/Header/HeaderContent/TopBar" unique_id=2107411284]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 60
+text = "LEADERBOARD"
+horizontal_alignment = 1
+
+[node name="Spacer2" type="Control" parent="Frame/Layout/Header/HeaderContent/TopBar" unique_id=1195847590]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RefreshButton" type="Button" parent="Frame/Layout/Header/HeaderContent/TopBar" unique_id=1354465983]
+custom_minimum_size = Vector2(150, 54)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 30
+text = "REFRESH"
+
+[node name="AllTime" type="Label" parent="Frame/Layout/Header/HeaderContent" unique_id=534996486]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 48
+text = "ALL TIME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Status" type="Label" parent="Frame/Layout" unique_id=403547355]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.18, 0.1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 29
+text = "Loading scores…"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Frame/Layout" unique_id=1624435257]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="Frame/Layout/ScrollContainer" unique_id=1216404704]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Empty" type="Label" parent="Frame/Layout/ScrollContainer/Rows" unique_id=1350898679]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.36, 0.24, 0.13, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 34
+text = "No global scores yet."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Frame/Layout/Header/HeaderContent/TopBar/BackButton" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Frame/Layout/Header/HeaderContent/TopBar/RefreshButton" to="." method="_on_refresh_pressed"]
