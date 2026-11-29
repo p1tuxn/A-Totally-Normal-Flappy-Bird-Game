@@ -11,10 +11,10 @@ var screen_size: Vector2i
 var ground_height: int
 var pipes: Array = []
 var new_high_score: bool = false
+# Session-only best; it resets when the game process closes.
 var high_score: int = 0
 var scroll_speed: float = 240.0
 
-const SAVE_PATH = "user://highscore.cfg"
 const parallax_speeds: Array[float] = [10.0, 20.0, 30.0, 40.0, 50.0, 60.0]
 const pipe_delay: int = 100
 const pipe_range: int = 200
@@ -23,7 +23,6 @@ const pipe_range: int = 200
 func _ready() -> void:
 	ground_height = $Ground.get_node("CollisionShape2D").shape.size.y
 	screen_size = Vector2i(get_viewport_rect().size)
-	load_high_score()
 	new_game()
 
 
@@ -106,49 +105,41 @@ func _on_building_timer_timeout() -> void:
 func generate_pipe():
 	var building = building_scene.instantiate()
 	building.position.x = screen_size.x + pipe_delay
-	building.position.y = (screen_size.y - ground_height) / 2 + randi_range(-pipe_range, pipe_range)
+	building.position.y = float(screen_size.y - ground_height) / 2.0 + randi_range(-pipe_range, pipe_range)
 	building.hit.connect(plane_hit)
 	building.scored.connect(scored)
 	add_child(building)
 	pipes.append(building)
-
-func load_high_score():
-	var config = ConfigFile.new()
-	var err = config.load(SAVE_PATH)
-
-	if err == OK:
-		high_score = config.get_value("scores", "high_score", 0)
-	else:
-		high_score = 0
 
 func scored():
 	score += 1
 	$ScoreLabel.text = str(score)
 	if score > high_score:
 		high_score = score
-		$HighScore.text = "Highscore: " + str(high_score)
-		save_high_score()
-	else:
-		$HighScore.text = "Highscore: " + str(high_score)
+	$HighScore.text = "Session best: " + str(high_score)
 	
 	$BuildingTimer.wait_time = max(0.5, 3.0 / (1.0 + score * 0.06))
 	scroll_speed = min(800.0, 240.0 * (1.0 + score * 0.04))
-	
-func save_high_score():
-	var config = ConfigFile.new()
-	config.set_value("scores", "high_score", high_score)
-	config.save(SAVE_PATH)
 	
 func check_high_score():
 	if score > high_score:
 		high_score = score
 		new_high_score = true
-		save_high_score()
 	else:
 		new_high_score = false
 
+func save_leaderboard_score() -> void:
+	# Submit the finished run under the temporary name entered in the menu.
+	var player_name := Global.username.strip_edges()
+	if player_name.is_empty():
+		player_name = "Player"
+	Global.username = player_name
+	if score > 0:
+		Global.submit_score(player_name, score)
+
 func plane_hit():
 	check_high_score()
+	save_leaderboard_score()
 	if new_high_score:
 		$ScoreLabel.text = "Wallah you are a fine pilot\nNew High Score!\nScore: " + str(score) + "\n\nPress Enter to continue"
 	else:
@@ -162,11 +153,14 @@ func plane_hit():
 	boom()
 func check_top():
 	if $Plane.position.y < 0:
+		check_high_score()
+		save_leaderboard_score()
 		$Plane.falling = true
 		stop_game()
 
 func _on_ground_hit() -> void:
 	check_high_score()
+	save_leaderboard_score()
 	if new_high_score:
 		$ScoreLabel.text = "Wallah you are a shit pilot\nNew High Score!\nScore: " + str(score) + "\n\nPress Enter to continue"
 	else:
@@ -180,6 +174,6 @@ func _on_ground_hit() -> void:
 	boom()
 
 func boom():
-	var boom = BOOM.instantiate()
-	add_child(boom)
-	boom.global_position = $Plane.global_position
+	var boom_effect = BOOM.instantiate()
+	add_child(boom_effect)
+	boom_effect.global_position = $Plane.global_position
