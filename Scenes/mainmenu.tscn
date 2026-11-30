@@ -9,25 +9,23 @@
 [ext_resource type="Texture2D" uid="uid://dc3sxiagaoju" path="res://Assets/6.png" id="6_hu3kb"]
 [ext_resource type="FontFile" uid="uid://dplp6iacay57l" path="res://Assets/Fonts/Handjet-VariableFont_ELGR,ELSH,wght.ttf" id="7_l2o7r"]
 [ext_resource type="Texture2D" uid="uid://b03xh03gpk27i" path="res://Assets/UI/GameLogo.png" id="8_t8w0y"]
-[ext_resource type="Texture2D" uid="uid://c5d0ctxlidvjd" path="res://Assets/UI/Start.png" id="10_eybw1"]
+[ext_resource type="Texture2D" uid="uid://c2nh4kb1jrqaw" path="res://Assets/UI/Start1.png" id="9_vv4ip"]
 [ext_resource type="FontFile" uid="uid://ywk11dytytho" path="res://Assets/Fonts/Play-Bold.ttf" id="10_vv4ip"]
-[ext_resource type="Texture2D" uid="uid://bcw0jhm7htaf" path="res://Assets/UI/Box.png" id="13_c7wuu"]
+[ext_resource type="Texture2D" uid="uid://c7qm61mtlfbt5" path="res://Assets/UI/Box1.png" id="11_awugs"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t8w0y"]
-texture = ExtResource("10_eybw1")
+texture = ExtResource("9_vv4ip")
 texture_margin_left = 6.0
 texture_margin_top = 6.0
 texture_margin_right = 6.0
 texture_margin_bottom = 6.0
-modulate_color = Color(1, 1, 1, 0.8235294)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_awugs"]
-texture = ExtResource("13_c7wuu")
+texture = ExtResource("11_awugs")
 texture_margin_left = 4.0
 texture_margin_top = 4.0
 texture_margin_right = 4.0
 texture_margin_bottom = 4.0
-modulate_color = Color(1, 1, 1, 0.8235294)
 
 [node name="Main Menu" type="Node2D" unique_id=594693367]
 script = ExtResource("1_juwjy")
@@ -124,8 +122,9 @@ grow_horizontal = 2
 scale = Vector2(4, 4)
 pivot_offset = Vector2(15, 14.5)
 theme_override_styles/normal = SubResource("StyleBoxTexture_t8w0y")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_t8w0y")
 theme_override_styles/hover = SubResource("StyleBoxTexture_t8w0y")
-action_mode = 0
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_t8w0y")
 text_direction = 1
 
 [node name="LeaderboardButton" type="Button" parent="MenuLayer/MenuLayer" unique_id=1442500093]
@@ -141,11 +140,16 @@ grow_horizontal = 2
 scale = Vector2(4, 4)
 pivot_offset = Vector2(28, 8)
 theme_override_colors/font_color = Color(0.38039216, 0.078431375, 0.13725491, 1)
+theme_override_colors/font_focus_color = Color(0.38039216, 0.078431375, 0.13725491, 1)
+theme_override_colors/font_pressed_color = Color(0.38039216, 0.078431375, 0.13725491, 1)
 theme_override_colors/font_hover_color = Color(0.38039216, 0.078431375, 0.13725491, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.38039216, 0.078431375, 0.13725491, 1)
 theme_override_fonts/font = ExtResource("10_vv4ip")
 theme_override_font_sizes/font_size = 6
 theme_override_styles/normal = SubResource("StyleBoxTexture_awugs")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_awugs")
 theme_override_styles/hover = SubResource("StyleBoxTexture_awugs")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_awugs")
 text = "Leaderboard"
 text_direction = 1
 

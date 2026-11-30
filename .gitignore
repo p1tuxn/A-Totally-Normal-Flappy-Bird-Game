@@ -4,3 +4,6 @@
 
 # Keep local Supabase credentials out of Git.
 /Secrets/supabase.cfg
+
+# VSCode files
+.vscode/

@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://gi77osgxatmw"]
+
+[ext_resource type="Texture2D" uid="uid://c7qm61mtlfbt5" path="res://Assets/UI/Box1.png" id="1_2oltb"]
+[ext_resource type="Script" uid="uid://gnwuddvveut3" path="res://Scripts/gameover.gd" id="1_vnjje"]
+[ext_resource type="FontFile" uid="uid://caj7pewai8h4j" path="res://Assets/Fonts/Bungee-Regular.ttf" id="2_2oltb"]
+[ext_resource type="FontFile" uid="uid://ywk11dytytho" path="res://Assets/Fonts/Play-Bold.ttf" id="3_vnjje"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ihl3g"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_heyny"]
+texture = ExtResource("1_2oltb")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[node name="Gameover" type="Control" unique_id=289527913]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_vnjje")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=603959504]
+
+[node name="GameOverBox" type="NinePatchRect" parent="CanvasLayer" unique_id=1136035892]
+offset_left = 485.0
+offset_top = 475.0
+offset_right = 635.0
+offset_bottom = 591.0
+scale = Vector2(4, 4)
+pivot_offset = Vector2(75, 75)
+texture = ExtResource("1_2oltb")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=1981524536]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -300.0
+offset_right = 300.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(300, 300)
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ihl3g")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PanelContainer" unique_id=1129796898]
+layout_mode = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 80
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer" unique_id=556537666]
+layout_mode = 2
+
+[node name="GameOverText" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=955042402]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.38039216, 0.078431375, 0.13725491, 1)
+theme_override_fonts/font = ExtResource("2_2oltb")
+theme_override_font_sizes/font_size = 40
+text = "Wallahi! You are
+a fine pilot!"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=563048457]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=156898129]
+layout_mode = 2
+
+[node name="Score" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1470733215]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_vnjje")
+theme_override_font_sizes/font_size = 32
+text = "Score"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1503612706]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="Best" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1530752708]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_vnjje")
+theme_override_font_sizes/font_size = 32
+text = "Best"
+horizontal_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=235131497]
+layout_mode = 2
+
+[node name="ScoreValue" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=498746722]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_vnjje")
+theme_override_font_sizes/font_size = 60
+text = "0"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1867624240]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="BestValue" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1974290713]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_vnjje")
+theme_override_font_sizes/font_size = 60
+text = "0"
+horizontal_alignment = 1
+
+[node name="PlayAgain" type="Button" parent="CanvasLayer" unique_id=42558306]
+offset_left = 340.0
+offset_top = 750.0
+offset_right = 390.0
+offset_bottom = 765.0
+scale = Vector2(4, 4)
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.38039216, 0.078431375, 0.13725491, 1)
+theme_override_colors/font_focus_color = Color(0.38039216, 0.078431375, 0.13725491, 1)
+theme_override_colors/font_pressed_color = Color(0.38039216, 0.078431375, 0.13725491, 1)
+theme_override_colors/font_hover_color = Color(0.38039216, 0.078431375, 0.13725491, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.38039216, 0.078431375, 0.13725491, 1)
+theme_override_fonts/font = ExtResource("3_vnjje")
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = SubResource("StyleBoxTexture_heyny")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_heyny")
+theme_override_styles/hover = SubResource("StyleBoxTexture_heyny")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_heyny")
+text = "Play Again"
+
+[node name="Leaderboard" type="Button" parent="CanvasLayer" unique_id=1066489969]
+offset_left = 580.0
+offset_top = 750.0
+offset_right = 630.0
+offset_bottom = 765.0
+scale = Vector2(4, 4)
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.38039216, 0.078431375, 0.13725491, 1)
+theme_override_colors/font_focus_color = Color(0.38039216, 0.078431375, 0.13725491, 1)
+theme_override_colors/font_pressed_color = Color(0.38039216, 0.078431375, 0.13725491, 1)
+theme_override_colors/font_hover_color = Color(0.38039216, 0.078431375, 0.13725491, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.38039216, 0.078431375, 0.13725491, 1)
+theme_override_fonts/font = ExtResource("3_vnjje")
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = SubResource("StyleBoxTexture_heyny")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_heyny")
+theme_override_styles/hover = SubResource("StyleBoxTexture_heyny")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_heyny")
+text = "Leaderboard"
+
+[connection signal="pressed" from="CanvasLayer/PlayAgain" to="." method="_on_play_again_pressed"]
+[connection signal="pressed" from="CanvasLayer/Leaderboard" to="." method="_on_leaderboard_pressed"]

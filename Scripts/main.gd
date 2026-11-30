@@ -4,6 +4,7 @@ extends Node2D
 @export var BOOM: PackedScene
 
 @onready var score_label: Label = $Control/ScoreLabel
+const GAMEOVER_SCENE = preload("res://Scenes/gameover.tscn")
 
 var game_running: bool = false
 var game_over: bool = false
@@ -50,14 +51,13 @@ func _reset_parallax() -> void:
 		layer.autoscroll = Vector2.ZERO
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and not game_over:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			if not game_running:
-				start_game()
-			elif $Plane.flying:
-				$Plane.flap()
-	elif Input.is_action_just_pressed("ui_accept") and game_over:
-		new_game()
+	if game_over or not event.is_action_pressed("flap"):
+		return
+	
+	if not game_running:
+		start_game()
+	elif $Plane.flying:
+		$Plane.flap()
 
 
 func start_game():
@@ -116,8 +116,6 @@ func generate_pipe():
 func scored():
 	score += 1
 	score_label.text = str(score)
-	if score > high_score:
-		high_score = score
 	
 	$BuildingTimer.wait_time = max(0.5, 3.0 / (1.0 + score * 0.06))
 	scroll_speed = min(800.0, 240.0 * (1.0 + score * 0.04))
@@ -141,17 +139,11 @@ func save_leaderboard_score() -> void:
 func plane_hit():
 	check_high_score()
 	save_leaderboard_score()
-	#if new_high_score:
-		#score_label.text = "Wallah you are a fine pilot\nNew High Score!\nScore: " + str(score) + "\n\nPress Enter to continue"
-	#else:
-		#score_label.text = "Wallah you are a fine pilot\nScore: " + str(score) + "\nBest: " + str(high_score) + "\n\nPress Enter to continue"
-
-	#var tween = create_tween()
-	#tween.tween_property(score_label, "theme_override_font_sizes/font_size", 60, 1)
-
 	$Plane.falling = false
 	stop_game()
 	boom()
+	call_gameover_screen()
+	
 func check_top():
 	if $Plane.position.y < 0:
 		check_high_score()
@@ -162,19 +154,24 @@ func check_top():
 func _on_ground_hit() -> void:
 	check_high_score()
 	save_leaderboard_score()
-	#if new_high_score:
-		#score_label.text = "Wallah you are a shit pilot\nNew High Score!\nScore: " + str(score) + "\n\nPress Enter to continue"
-	#else:
-		#score_label.text = "Wallah you are a shit pilot \nScore: " + str(score) + "\nBest: " + str(high_score) + "\n\nPress Enter to continue"
-#
-	#var tween = create_tween()
-	#tween.tween_property(score_label, "theme_override_font_sizes/font_size", 60, 1)
-
 	$Plane.falling = true
 	stop_game()
 	boom()
+	call_gameover_screen()
 
 func boom():
 	var boom_effect = BOOM.instantiate()
 	add_child(boom_effect)
 	boom_effect.global_position = $Plane.global_position
+
+
+func _on_gameover_restart() -> void:
+	new_game()
+	
+
+func call_gameover_screen():
+	var gameover_instance = GAMEOVER_SCENE.instantiate()
+	gameover_instance.set_scores(score, high_score)
+	gameover_instance.restart.connect(_on_gameover_restart)
+	add_child(gameover_instance)
+	
