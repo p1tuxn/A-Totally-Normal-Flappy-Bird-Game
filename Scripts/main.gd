@@ -4,6 +4,8 @@ extends Node2D
 @export var BOOM: PackedScene
 
 @onready var score_label: Label = $Control/ScoreLabel
+@onready var pause_button: Button = $Control2/Button
+@onready var paused_label: Label = $Control2/PausedLabel
 
 var game_running: bool = false
 var game_over: bool = false
@@ -16,6 +18,8 @@ var new_high_score: bool = false
 # Session-only best; it resets when the game process closes.
 var high_score: int = 0
 var scroll_speed: float = 240.0
+var is_paused: bool = false
+var pause_button_style: StyleBoxTexture
 
 const parallax_speeds: Array[float] = [10.0, 20.0, 30.0, 40.0, 50.0, 60.0]
 const pipe_delay: int = 100
@@ -25,10 +29,16 @@ const pipe_range: int = 200
 func _ready() -> void:
 	ground_height = $Ground.get_node("CollisionShape2D").shape.size.y
 	screen_size = Vector2i(get_viewport_rect().size)
+	pause_button.process_mode = Node.PROCESS_MODE_ALWAYS
+	pause_button_style = pause_button.get_theme_stylebox("normal").duplicate() as StyleBoxTexture
+	for state in ["normal", "pressed", "hover", "hover_pressed"]:
+		pause_button.add_theme_stylebox_override(state, pause_button_style)
 	new_game()
 
 
 func new_game():
+	_set_paused(false)
+	pause_button.visible = false
 	new_high_score = false
 	game_running = false
 	game_over = false
@@ -50,6 +60,11 @@ func _reset_parallax() -> void:
 		layer.autoscroll = Vector2.ZERO
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if pause_button.visible and pause_button.get_global_rect().has_point(event.position):
+			return
+	if is_paused:
+		return
 	if event is InputEventMouseButton and not game_over:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			if not game_running:
@@ -62,17 +77,30 @@ func _input(event: InputEvent) -> void:
 
 func start_game():
 	game_running = true
+	pause_button.visible = true
 	$Plane.flying = true 
 	$Plane.flap()
 	$BuildingTimer.start()
 	set_parallax_speed(1.0)
 
 func stop_game():
+	_set_paused(false)
+	pause_button.visible = false
 	$BuildingTimer.stop()
 	$Plane.flying = false
 	game_running = false
 	game_over = true
 	set_parallax_speed()
+
+func _on_pause_button_pressed() -> void:
+	if game_running and not game_over:
+		_set_paused(not is_paused)
+
+func _set_paused(paused: bool) -> void:
+	is_paused = paused
+	get_tree().paused = paused
+	paused_label.visible = paused
+	pause_button_style.texture = load("res://Assets/UI/Play.png" if paused else "res://Assets/UI/Pause.png")
 
 func set_parallax_speed(speed: float = 0.0):
 	for i in range(parallax_speeds.size()):

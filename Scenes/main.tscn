@@ -220,6 +220,30 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_k12tt")
 theme_override_styles/hover = SubResource("StyleBoxTexture_k12tt")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_k12tt")
 
+[node name="PausedLabel" type="Label" parent="Control2"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -70.0
+offset_right = 220.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("13_h1bgf")
+theme_override_font_sizes/font_size = 100
+text = "PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [connection signal="body_entered" from="Ground" to="Ground" method="_on_body_entered"]
 [connection signal="hit" from="Ground" to="." method="_on_ground_hit"]
 [connection signal="timeout" from="BuildingTimer" to="." method="_on_building_timer_timeout"]
+[connection signal="pressed" from="Control2/Button" to="." method="_on_pause_button_pressed"]
