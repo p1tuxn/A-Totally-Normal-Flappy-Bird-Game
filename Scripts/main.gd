@@ -16,8 +16,7 @@ var score: int = 0
 var screen_size: Vector2i
 var ground_height: int
 var pipes: Array = []
-var new_high_score: bool = false
-# Session-only best; it resets when the game process closes.
+# Best score is loaded from the local profile and saved whenever it improves.
 var high_score: int = 0
 var scroll_speed: float = 240.0
 var is_paused: bool = false
@@ -31,6 +30,7 @@ const pipe_range: int = 200
 func _ready() -> void:
 	ground_height = $Ground.get_node("CollisionShape2D").shape.size.y
 	screen_size = Vector2i(get_viewport_rect().size)
+	high_score = Global.personal_best
 	pause_button.process_mode = Node.PROCESS_MODE_ALWAYS
 	pause_button_style = pause_button.get_theme_stylebox("normal").duplicate() as StyleBoxTexture
 	for state in ["normal", "pressed", "hover", "hover_pressed"]:
@@ -41,7 +41,6 @@ func _ready() -> void:
 func new_game():
 	_set_paused(false)
 	pause_button.visible = false
-	new_high_score = false
 	game_running = false
 	game_over = false
 	score = 0
@@ -144,28 +143,20 @@ func generate_pipe():
 func scored():
 	score += 1
 	score_label.text = str(score)
+	if score > high_score:
+		high_score = score
+		Global.save_personal_best(high_score)
 	
 	$BuildingTimer.wait_time = max(0.5, 3.0 / (1.0 + score * 0.06))
 	scroll_speed = min(800.0, 240.0 * (1.0 + score * 0.04))
 	
-func check_high_score():
-	if score > high_score:
-		high_score = score
-		new_high_score = true
-	else:
-		new_high_score = false
-
 func save_leaderboard_score() -> void:
-	# Submit the finished run under the temporary name entered in the menu.
+	# Scores without a player-provided name stay local and are not uploaded.
 	var player_name := Global.username.strip_edges()
-	if player_name.is_empty():
-		player_name = "Player"
-	Global.username = player_name
-	if score > 0:
+	if score > 0 and not player_name.is_empty():
 		Global.submit_score(player_name, score)
 
 func plane_hit():
-	check_high_score()
 	save_leaderboard_score()
 	$Plane.falling = false
 	stop_game()
@@ -174,13 +165,12 @@ func plane_hit():
 	
 func check_top():
 	if $Plane.position.y < 0:
-		check_high_score()
 		save_leaderboard_score()
 		$Plane.falling = true
 		stop_game()
+		call_gameover_screen()
 
 func _on_ground_hit() -> void:
-	check_high_score()
 	save_leaderboard_score()
 	$Plane.falling = true
 	stop_game()
