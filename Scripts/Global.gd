@@ -1,11 +1,16 @@
 extends Node
 
 const SUPABASE_CONFIG_PATH := "res://Secrets/supabase.cfg"
+const PLAYER_PROFILE_PATH := "user://player_profile.cfg"
 const SUPABASE_TABLE := "leaderboard"
+const LEGACY_RANDOM_NAME_PREFIXES: Array[String] = ["SkyFlap", "CloudWing", "PipBird", "Breezy", "Feather"]
 
 var _supabase_url := ""
 var _supabase_anon_key := ""
 var username: String = ""
+var personal_best: int = 0
+var player_id: String = ""
+var leaderboard_username: String = ""
 # This request is reused for reads; uploads use their own request nodes.
 var _leaderboard_request: HTTPRequest
 
@@ -14,6 +19,7 @@ signal leaderboard_loaded(entries: Array, is_online: bool, message: String)
 
 func _ready() -> void:
 	_load_supabase_config()
+	_load_player_profile()
 	_leaderboard_request = HTTPRequest.new()
 	_leaderboard_request.timeout = 12.0
 	_leaderboard_request.request_completed.connect(_on_leaderboard_request_completed)
@@ -27,11 +33,102 @@ func _load_supabase_config() -> void:
 		_supabase_url = str(config.get_value("supabase", "url", "")).strip_edges()
 		_supabase_anon_key = str(config.get_value("supabase", "anon_key", "")).strip_edges()
 
+
+func _load_player_profile() -> void:
+	var profile := ConfigFile.new()
+	var load_error := profile.load(PLAYER_PROFILE_PATH)
+	if load_error != OK:
+		if FileAccess.file_exists(PLAYER_PROFILE_PATH):
+			push_warning("Could not read the local player profile; clearing it.")
+			_clear_local_player_data()
+		return
+	username = _normalize_name(str(profile.get_value("player", "username", "")))
+	if _is_legacy_random_username(username):
+		username = ""
+	if username.is_empty():
+		_clear_local_player_data()
+		return
+	personal_best = max(0, int(profile.get_value("player", "personal_best", 0)))
+	player_id = str(profile.get_value("player", "player_id", ""))
+	leaderboard_username = _normalize_name(str(profile.get_value("player", "leaderboard_username", username)))
+	if player_id.is_empty():
+		player_id = _generate_player_id()
+		_save_player_profile()
+
+
+func set_username(player_name: String) -> String:
+	var previous_name := username
+	username = _normalize_name(player_name)
+	if username.is_empty():
+		_clear_local_player_data()
+		return username
+	if player_id.is_empty():
+		player_id = _generate_player_id()
+	_save_player_profile()
+	if previous_name != username and is_supabase_configured():
+		var old_leaderboard_name := leaderboard_username if not leaderboard_username.is_empty() else previous_name
+		submit_score(username, personal_best, old_leaderboard_name)
+	return username
+
+
+func save_personal_best(score: int) -> bool:
+	if score <= personal_best:
+		return false
+	personal_best = score
+	if not username.is_empty():
+		_save_player_profile()
+	return true
+
+
+func _save_player_profile() -> void:
+	if username.is_empty():
+		_clear_local_player_data()
+		return
+	var profile := ConfigFile.new()
+	profile.set_value("player", "username", username)
+	profile.set_value("player", "personal_best", personal_best)
+	profile.set_value("player", "player_id", player_id)
+	profile.set_value("player", "leaderboard_username", leaderboard_username)
+	var err := profile.save(PLAYER_PROFILE_PATH)
+	if err != OK:
+		push_warning("Could not save the local player profile (error %d)." % err)
+
+
+func _clear_local_player_data() -> void:
+	username = ""
+	personal_best = 0
+	player_id = ""
+	leaderboard_username = ""
+	if not FileAccess.file_exists(PLAYER_PROFILE_PATH):
+		return
+	var user_directory := DirAccess.open("user://")
+	if user_directory == null:
+		push_warning("Could not open local storage to remove the player profile.")
+		return
+	var err := user_directory.remove(PLAYER_PROFILE_PATH.get_file())
+	if err != OK:
+		push_warning("Could not remove the local player profile (error %d)." % err)
+
+
+func _is_legacy_random_username(player_name: String) -> bool:
+	for prefix in LEGACY_RANDOM_NAME_PREFIXES:
+		if not player_name.begins_with(prefix):
+			continue
+		var suffix := player_name.substr(prefix.length())
+		if suffix.is_valid_int() and suffix.length() >= 2 and suffix.length() <= 4:
+			return true
+	return false
+
+
+func _generate_player_id() -> String:
+	return "%s-%s-%s" % [str(Time.get_unix_time_from_system()), str(randi()), str(randi())]
+
+
 func is_supabase_configured() -> bool:
 	return not _supabase_url.is_empty() and not _supabase_anon_key.is_empty()
 
 
-func submit_score(player_name: String, player_score: int) -> void:
+func submit_score(player_name: String, player_score: int, previous_name: String = "") -> void:
 	if not is_supabase_configured():
 		return
 	var normalized_name := _normalize_name(player_name)
@@ -40,11 +137,17 @@ func submit_score(player_name: String, player_score: int) -> void:
 	var request := HTTPRequest.new()
 	request.timeout = 12.0
 	add_child(request)
-	request.request_completed.connect(_on_submit_completed.bind(request))
-	# The RPC keeps the larger score for each player name in Supabase.
+	request.request_completed.connect(_on_submit_completed.bind(request, normalized_name))
+	# The RPC updates this player's row, including when their display name changes.
 	var url := _supabase_url.trim_suffix("/") + "/rest/v1/rpc/submit_leaderboard_score"
 	var headers := _supabase_headers()
-	var body := JSON.stringify({"username": normalized_name, "score": player_score})
+	var old_name := previous_name if not previous_name.is_empty() else leaderboard_username
+	var body := JSON.stringify({
+		"p_player_id": player_id,
+		"p_username": normalized_name,
+		"p_score": player_score,
+		"p_previous_username": old_name
+	})
 	var err := request.request(url, headers, HTTPClient.METHOD_POST, body)
 	if err != OK:
 		request.queue_free()
@@ -63,9 +166,12 @@ func fetch_leaderboard() -> void:
 		leaderboard_loaded.emit([], false, "Could not start the online request. Check the Supabase URL and key.")
 
 
-func _on_submit_completed(result: int, response_code: int, _headers: PackedStringArray, _body: PackedByteArray, request: HTTPRequest) -> void:
+func _on_submit_completed(result: int, response_code: int, _headers: PackedStringArray, _body: PackedByteArray, request: HTTPRequest, submitted_name: String) -> void:
 	if result != HTTPRequest.RESULT_SUCCESS or response_code < 200 or response_code >= 300:
 		push_warning("Supabase score upload failed (HTTP %d). Check the project URL, anon key, table, and RLS policies." % response_code)
+	elif username == submitted_name:
+		leaderboard_username = submitted_name
+		_save_player_profile()
 	request.queue_free()
 
 
