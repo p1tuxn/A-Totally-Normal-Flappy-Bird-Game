@@ -19,10 +19,9 @@ Click and hope you score.
 This is an ongoing project, not a finished release. Expect changes, experiments, improvements, and the occasional questionable design decision.
 
 ## Roadmap
-- [ ] Sound effects and background music
-- [ ] Improved animations and visual effects
+- [x] Sound effects and background music
+- [x] Improved animations and visual effects
 - [x] High-score tracking
-- [ ] Additional gameplay mechanics
 
 ## Built With
 - Godot Engine
