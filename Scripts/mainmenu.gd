@@ -9,7 +9,6 @@ func _ready() -> void:
 		line_edit.call_deferred("grab_focus")
 
 
-# Save the player's optional name in their local profile.
 func _on_button_pressed() -> void:
 	_commit_username()
 	get_tree().change_scene_to_file("res://Scenes/main.tscn")
@@ -22,7 +21,6 @@ func _on_line_edit_text_submitted(new_text: String) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	# Commit when focus moves away from the name field, without interrupting edits inside it.
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if not line_edit.get_global_rect().has_point(event.position):
 			_commit_username()

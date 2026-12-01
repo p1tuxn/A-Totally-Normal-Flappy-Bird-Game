@@ -12,9 +12,9 @@ var _entries: Array[Dictionary] = []
 func _ready() -> void:
 	Global.leaderboard_loaded.connect(_on_leaderboard_loaded)
 	_render([])
-	status_label.text = "Loading all-time scores…" if Global.is_supabase_configured() else "Supabase is not configured."
+	status_label.text = "Loading all-time scores…" if Global.is_supabase_configured() else "Online scores unavailable."
 	if not Global.is_supabase_configured():
-		empty_label.text = "Add your Supabase URL and anon key to enable global scores."
+		empty_label.text = "Add online keys to enable scores."
 	Global.fetch_leaderboard()
 
 
@@ -46,7 +46,6 @@ func _render(entries: Array) -> void:
 			rows.remove_child(child)
 			child.queue_free()
 	empty_label.visible = entries.is_empty()
-	# Build each visible score row from the reusable scene.
 	for index in range(min(entries.size(), 100)):
 		var row := row_scene.instantiate()
 		rows.add_child(row)
