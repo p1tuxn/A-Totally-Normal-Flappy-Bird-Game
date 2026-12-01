@@ -16,8 +16,8 @@ func _ready() -> void:
 	if Global.is_supabase_configured():
 		status_label.text = "Loading all-time scores…"
 	else:
-		status_label.text = "Supabase is not configured."
-		empty_label.text = "Add your Supabase URL and anon key to enable global scores."
+		status_label.text = "Online scores unavailable."
+		empty_label.text = "Add online keys to enable scores."
 	
 	Global.fetch_leaderboard()
 
@@ -55,7 +55,6 @@ func _render(entries: Array) -> void:
 	
 	empty_label.visible = entries.is_empty()
 	
-	# Build each visible score row from the reusable scene.
 	for index in range(min(entries.size(), 100)):
 		var row := row_scene.instantiate()
 		rows.add_child(row)

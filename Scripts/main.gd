@@ -19,7 +19,6 @@ var score: int = 0
 var screen_size: Vector2i
 var ground_height: int
 var pipes: Array = []
-# Best score is loaded from the local profile and saved whenever it improves.
 var high_score: int = 0
 var scroll_speed: float = 240.0
 var is_paused: bool = false
@@ -117,7 +116,6 @@ func _process(delta: float) -> void:
 		return
 	
 	check_top()
-	
 	scroll += scroll_speed * delta
 	
 	if scroll >= screen_size.x:
@@ -162,7 +160,6 @@ func scored():
 
 
 func save_leaderboard_score() -> void:
-	# Scores without a player-provided name stay local and are not uploaded.
 	var player_name := Global.username.strip_edges()
 	if score > 0 and not player_name.is_empty():
 		Global.submit_score(player_name, score)

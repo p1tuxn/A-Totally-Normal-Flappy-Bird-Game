@@ -14,7 +14,6 @@ func _ready() -> void:
 	score_value.text = str(final_score)
 	best_value.text = str(best_score)
 	
-	# Slide up animation
 	canvas_layer.offset.y = 1200
 	var tween = create_tween()
 	tween.set_trans(Tween.TRANS_CUBIC)
