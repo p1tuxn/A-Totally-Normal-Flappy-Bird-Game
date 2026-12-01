@@ -7,7 +7,6 @@
 [ext_resource type="Texture2D" uid="uid://dysgtkkt3smun" path="res://Assets/4.png" id="4_t8w0y"]
 [ext_resource type="Texture2D" uid="uid://cwcqj41w8ckgb" path="res://Assets/5.png" id="5_eybw1"]
 [ext_resource type="Texture2D" uid="uid://dc3sxiagaoju" path="res://Assets/6.png" id="6_hu3kb"]
-[ext_resource type="FontFile" uid="uid://dplp6iacay57l" path="res://Assets/Fonts/Handjet-VariableFont_ELGR,ELSH,wght.ttf" id="7_l2o7r"]
 [ext_resource type="Texture2D" uid="uid://b03xh03gpk27i" path="res://Assets/UI/GameLogo.png" id="8_t8w0y"]
 [ext_resource type="Texture2D" uid="uid://c2nh4kb1jrqaw" path="res://Assets/UI/Start1.png" id="9_vv4ip"]
 [ext_resource type="FontFile" uid="uid://ywk11dytytho" path="res://Assets/Fonts/Play-Bold.ttf" id="10_vv4ip"]
@@ -174,19 +173,6 @@ alignment = 1
 max_length = 15
 caret_blink = true
 caret_blink_interval = 0.5
-
-[node name="Label2" type="Label" parent="MenuLayer/MenuLayer" unique_id=158546971]
-visible = false
-layout_mode = 0
-offset_left = 471.9336
-offset_top = 422.0
-offset_right = 663.9336
-offset_bottom = 459.0
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("7_l2o7r")
-theme_override_font_sizes/font_size = 27
-text = "Are you sure?"
-horizontal_alignment = 1
 
 [connection signal="pressed" from="MenuLayer/MenuLayer/StartButton" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="MenuLayer/MenuLayer/LeaderboardButton" to="." method="_on_leaderboard_pressed"]

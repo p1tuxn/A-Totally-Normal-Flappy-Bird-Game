@@ -26,6 +26,7 @@ func _ready() -> void:
 
 func _load_supabase_config() -> void:
 	var config := ConfigFile.new()
+	
 	if config.load(SUPABASE_CONFIG_PATH) == OK:
 		_supabase_url = str(config.get_value("supabase", "url", "")).strip_edges()
 		_supabase_anon_key = str(config.get_value("supabase", "anon_key", "")).strip_edges()
@@ -34,18 +35,23 @@ func _load_supabase_config() -> void:
 func _load_player_profile() -> void:
 	var profile := ConfigFile.new()
 	var load_error := profile.load(PLAYER_PROFILE_PATH)
+	
 	if load_error != OK:
 		if FileAccess.file_exists(PLAYER_PROFILE_PATH):
 			push_warning("Profile read failed; reset.")
 			_clear_local_player_data()
 		return
+	
 	username = _normalize_name(str(profile.get_value("player", "username", "")))
+	
 	if username.is_empty():
 		_clear_local_player_data()
 		return
+	
 	personal_best = max(0, int(profile.get_value("player", "personal_best", 0)))
 	player_id = str(profile.get_value("player", "player_id", ""))
 	leaderboard_username = _normalize_name(str(profile.get_value("player", "leaderboard_username", username)))
+	
 	if player_id.is_empty():
 		player_id = _generate_player_id()
 		_save_player_profile()
@@ -54,12 +60,16 @@ func _load_player_profile() -> void:
 func set_username(player_name: String) -> String:
 	var previous_name := username
 	username = _normalize_name(player_name)
+	
 	if username.is_empty():
 		_clear_local_player_data()
 		return username
+	
 	if player_id.is_empty():
 		player_id = _generate_player_id()
+	
 	_save_player_profile()
+	
 	if previous_name != username and is_supabase_configured():
 		var old_leaderboard_name := leaderboard_username if not leaderboard_username.is_empty() else previous_name
 		submit_score(username, personal_best, old_leaderboard_name)
@@ -69,7 +79,9 @@ func set_username(player_name: String) -> String:
 func save_personal_best(score: int) -> bool:
 	if score <= personal_best:
 		return false
+	
 	personal_best = score
+	
 	if not username.is_empty():
 		_save_player_profile()
 	return true
@@ -79,11 +91,13 @@ func _save_player_profile() -> void:
 	if username.is_empty():
 		_clear_local_player_data()
 		return
+	
 	var profile := ConfigFile.new()
 	profile.set_value("player", "username", username)
 	profile.set_value("player", "personal_best", personal_best)
 	profile.set_value("player", "player_id", player_id)
 	profile.set_value("player", "leaderboard_username", leaderboard_username)
+	
 	var err := profile.save(PLAYER_PROFILE_PATH)
 	if err != OK:
 		push_warning("Profile save failed (%d)." % err)
@@ -94,15 +108,18 @@ func _clear_local_player_data() -> void:
 	personal_best = 0
 	player_id = ""
 	leaderboard_username = ""
+	
 	if not FileAccess.file_exists(PLAYER_PROFILE_PATH):
 		return
+	
 	var user_directory := DirAccess.open("user://")
 	if user_directory == null:
 		push_warning("Local storage unavailable.")
 		return
+	
 	var err := user_directory.remove(PLAYER_PROFILE_PATH.get_file())
 	if err != OK:
-		push_warning("Profile delete failed (%d)." % err)
+		push_warning("Profile deletion failed (%d)." % err)
 
 
 func _generate_player_id() -> String:
@@ -116,9 +133,11 @@ func is_supabase_configured() -> bool:
 func submit_score(player_name: String, player_score: int, previous_name: String = "") -> void:
 	if not is_supabase_configured():
 		return
+	
 	var normalized_name := _normalize_name(player_name)
 	if normalized_name.is_empty() or player_score < 0:
 		return
+	
 	var request := HTTPRequest.new()
 	request.timeout = 12.0
 	add_child(request)
@@ -132,6 +151,7 @@ func submit_score(player_name: String, player_score: int, previous_name: String 
 		"p_score": player_score,
 		"p_previous_username": old_name
 	})
+	
 	var err := request.request(url, headers, HTTPClient.METHOD_POST, body)
 	if err != OK:
 		request.queue_free()
@@ -141,9 +161,11 @@ func fetch_leaderboard() -> void:
 	if not is_supabase_configured():
 		leaderboard_loaded.emit([], false, "Online scores need a URL and key.")
 		return
+	
 	if _leaderboard_request.get_http_client_status() in [HTTPClient.STATUS_RESOLVING, HTTPClient.STATUS_CONNECTING, HTTPClient.STATUS_REQUESTING, HTTPClient.STATUS_BODY]:
 		return
 	var url := _supabase_url.trim_suffix("/") + "/rest/v1/" + SUPABASE_TABLE + "?select=username,score&order=score.desc,username.asc&limit=100"
+	
 	var err := _leaderboard_request.request(url, _supabase_headers())
 	if err != OK:
 		leaderboard_loaded.emit([], false, "Online request could not start.")
@@ -168,13 +190,13 @@ func _on_leaderboard_request_completed(result: int, response_code: int, _headers
 					entries.append({"username": _normalize_name(str(item.username)), "score": int(item.score)})
 			leaderboard_loaded.emit(entries, true, "All time · online")
 			return
-	var error_message := "Leaderboard failed (%d)." % response_code
+	var error_message := "Leaderboard request failed (%d)." % response_code
 	if result != HTTPRequest.RESULT_SUCCESS:
 		error_message = "Network unavailable (%d)." % result
 	elif response_code == 401 or response_code == 403:
 		error_message = "Online access denied (%d)." % response_code
 	elif response_code == 404:
-		error_message = "Leaderboard table missing; run setup SQL."
+		error_message = "Leaderboard table missing; Run setup SQL."
 	push_warning(error_message)
 	leaderboard_loaded.emit([], false, error_message)
 

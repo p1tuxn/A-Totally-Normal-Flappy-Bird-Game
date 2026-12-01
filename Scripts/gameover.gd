@@ -9,6 +9,7 @@ signal restart
 var final_score: int = 0
 var best_score: int = 0
 
+
 func _ready() -> void:
 	score_value.text = str(final_score)
 	best_value.text = str(best_score)
@@ -23,6 +24,7 @@ func _ready() -> void:
 func set_scores(current:int, best:int):
 	final_score = current
 	best_score = best
+
 
 func _on_play_again_pressed() -> void:
 	restart.emit()
