@@ -14,7 +14,7 @@ func _ready() -> void:
 	_render([])
 	status_label.text = "Loading all-time scores…" if Global.is_supabase_configured() else "Online scores unavailable."
 	if not Global.is_supabase_configured():
-		empty_label.text = "Add online keys in Secrets to enable scores."
+		empty_label.text = "Add online keys to enable scores."
 	Global.fetch_leaderboard()
 
 
