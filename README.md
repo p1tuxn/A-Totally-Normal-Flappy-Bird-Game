@@ -14,10 +14,6 @@ Click and hope you score.
 3. Open the project in Godot Engine.
 4. Run the main scene.
 
-## Development Status
-<i>Work in progress. Bugs are features until proven otherwise.</i> <br>
-This is an ongoing project, not a finished release. Expect changes, experiments, improvements, and the occasional questionable design decision.
-
 ## Roadmap
 - [x] Sound effects and background music
 - [x] Improved animations and visual effects
